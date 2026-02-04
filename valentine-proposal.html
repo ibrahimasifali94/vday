@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e91e63;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: spin 3s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .question {
+            font-size: 1.5em;
+            color: #333;
+            margin: 20px 0 40px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(135deg, #fed6e3 0%, #a8edea 100%);
+        }
+
+        .thank-you {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .big-yes {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .big-yes h1 {
+            font-size: 4em;
+            color: #e91e63;
+            margin: 40px 0;
+            text-shadow: 3px 3px 10px rgba(233, 30, 99, 0.3);
+        }
+
+        .big-yes .emoji {
+            font-size: 120px;
+        }
+
+        .message {
+            font-size: 1.2em;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+
+        .celebration {
+            font-size: 60px;
+            position: fixed;
+            animation: celebrate 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-500px) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <div id="question-screen">
+            <div class="emoji">💝</div>
+            <h1>Hey Fatima!</h1>
+            <p class="question">Will you be my Valentine?</p>
+            <div class="buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes! 💕</button>
+                <button class="no-btn" id="noBtn" onclick="tryNo()">No</button>
+            </div>
+        </div>
+
+        <div class="thank-you" id="thankYou">
+            <div class="emoji">🥰</div>
+            <h1>Thank You!</h1>
+            <p class="message">
+                I'm so happy! You just made me the luckiest person in the world! ❤️
+            </p>
+            <p class="message">
+                I can't wait to celebrate this Valentine's Day with you! 💖
+            </p>
+            <div class="emoji" style="font-size: 100px; margin-top: 30px;">😍</div>
+        </div>
+
+        <div class="big-yes" id="bigYes">
+            <div class="emoji">💖</div>
+            <h1>YES!</h1>
+            <p class="message">
+                I knew you'd come around! 😄
+            </p>
+            <p class="message">
+                There's really only one answer here... ❤️
+            </p>
+            <button class="yes-btn" onclick="finalYes()" style="margin-top: 30px;">
+                Okay, YES! 💕
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        let noClickCount = 0;
+
+        function tryNo() {
+            noClickCount++;
+            
+            if (noClickCount === 1) {
+                // First click - move the button
+                const noBtn = document.getElementById('noBtn');
+                const container = document.querySelector('.container');
+                const maxX = container.offsetWidth - noBtn.offsetWidth - 40;
+                const maxY = 200;
+                
+                const randomX = Math.random() * maxX - maxX/2;
+                const randomY = Math.random() * maxY - maxY/2;
+                
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                noBtn.textContent = 'Are you sure?';
+                
+            } else if (noClickCount === 2) {
+                // Second click - move again and change text
+                const noBtn = document.getElementById('noBtn');
+                const container = document.querySelector('.container');
+                const maxX = container.offsetWidth - noBtn.offsetWidth - 40;
+                const maxY = 200;
+                
+                const randomX = Math.random() * maxX - maxX/2;
+                const randomY = Math.random() * maxY - maxY/2;
+                
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                noBtn.textContent = 'Really? 🥺';
+                
+            } else {
+                // Third+ click - show the big YES screen
+                document.getElementById('question-screen').style.display = 'none';
+                document.getElementById('bigYes').style.display = 'block';
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('question-screen').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+            
+            // Create fireworks
+            createFireworks();
+            
+            // Create celebration emojis
+            createCelebration();
+        }
+
+        function finalYes() {
+            document.getElementById('bigYes').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+            
+            createFireworks();
+            createCelebration();
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const colors = ['#ff0000', '#ff69b4', '#ff1493', '#ffc0cb', '#ff6b9d'];
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    
+                    for (let j = 0; j < 30; j++) {
+                        const firework = document.createElement('div');
+                        firework.classList.add('firework');
+                        firework.style.left = x + 'px';
+                        firework.style.top = y + 'px';
+                        firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        const angle = (Math.PI * 2 * j) / 30;
+                        const velocity = 100 + Math.random() * 100;
+                        firework.style.setProperty('--tx', Math.cos(angle) * velocity + 'px');
+                        firework.style.setProperty('--ty', Math.sin(angle) * velocity + 'px');
+                        
+                        document.body.appendChild(firework);
+                        
+                        setTimeout(() => firework.remove(), 1000);
+                    }
+                }, i * 400);
+            }
+        }
+
+        function createCelebration() {
+            const emojis = ['💕', '💖', '💗', '💝', '💘', '❤️', '😍', '🥰', '😘', '💑'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.classList.add('celebration');
+                    celebration.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    celebration.style.left = Math.random() * window.innerWidth + 'px';
+                    celebration.style.top = window.innerHeight + 'px';
+                    
+                    document.body.appendChild(celebration);
+                    
+                    setTimeout(() => celebration.remove(), 2000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
